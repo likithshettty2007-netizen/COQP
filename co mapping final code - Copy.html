@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduMapper Pro - Question Paper & CO Mapping System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<style>
+ css
+
+
+/* ==========================================================================
+   Question Paper & CO Mapping System - Modern Academic Dashboard CSS
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+:root {
+  /* Color Palette - Academic Indigo & Slate Theme */
+  --primary-50: #eef2ff;
+  --primary-100: #e0e7ff;
+  --primary-200: #c7d2fe;
+  --primary-300: #a5b4fc;
+  --primary-400: #818cf8;
+  --primary-500: #6366f1;
+  --primary-600: #4f46e5;
+  --primary-700: #4338ca;
+  --primary-800: #3730a3;
+  --primary-900: #312e81;
+  --secondary-50: #ecfeff;
+  --secondary-500: #06b6d4;
+  --secondary-600: #0891b2;
+  --success-50: #f0fdf4;
+  --success-100: #dcfce7;
+  --success-500: #22c55e;
+  --success-600: #16a34a;
+  --success-700: #15803d;
+  --warning-50: #fffbeb;
+  --warning-100: #fef3c7;
+  --warning-500: #f59e0b;
+  --warning-600: #d97706;
+  --danger-50: #fef2f2;
+  --danger-100: #fee2e2;
+  --danger-500: #ef4444;
+  --danger-600: #dc2626;
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+  /* Theme Surfaces (Light Default) */
+  --bg-main: var(--slate-50);
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-sidebar: #0f172a;
+  --text-main: var(--slate-800);
+  --text-muted: var(--slate-500);
+  --text-inverse: #ffffff;
+  --border-color: var(--slate-200);
+  --border-focus: var(--primary-500);
+  
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-glow: 0 0 20px rgba(79, 70, 229, 0.15);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 80px;
+  --header-height: 70px;
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-bounce: 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* Dark Mode Theme Overrides */
+[data-theme="dark"] {
+  --bg-main: #0b0f19;
+  --bg-surface: #151c2c;
+  --bg-surface-elevated: #1e293b;
+  --bg-sidebar: #090d16;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-color: #27354a;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
+}
+/* Global Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.5;
+  font-size: 0.95rem;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-main);
+  font-weight: 700;
+  line-height: 1.25;
+}
+a {
+  color: var(--primary-600);
+  text-decoration: none;
+}
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+/* App Layout Grid */
+#app-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+  position: relative;
+}
+/* Login Overlay View */
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 10% 20%, rgba(79, 70, 229, 0.25) 0%, rgba(15, 23, 42, 0.98) 90%), url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(8px);
+}
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+  animation: slideUpFade 0.5s ease-out;
+}
+[data-theme="dark"] .login-card {
+  background: rgba(21, 28, 44, 0.94);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.login-brand {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.login-brand-icon {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, var(--primary-600), var(--secondary-500));
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 30px;
+  margin-bottom: 14px;
+  box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+}
+.login-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--slate-900);
+  margin-bottom: 6px;
+}
+[data-theme="dark"] .login-title {
+  color: #ffffff;
+}
+.login-subtitle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.demo-account-chips {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.demo-chip {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.demo-chip:hover, .demo-chip.active {
+  border-color: var(--primary-500);
+  background: var(--primary-50);
+  color: var(--primary-700);
+}
+/* Sidebar Component */
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--bg-sidebar);
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: width var(--transition-normal);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+.sidebar-header {
+  height: var(--header-height);
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.sidebar-brand-logo {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--primary-500), var(--secondary-500));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+}
+.nav-section-title {
+  padding: 18px 20px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--slate-400);
+}
+.sidebar-menu {
+  list-style: none;
+  padding: 0 12px;
+  flex: 1;
+  overflow-y: auto;
+}
+.nav-item {
+  margin-bottom: 4px;
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 16px;
+  color: #94a3b8;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  transition: var(--transition-fast);
+  cursor: pointer;
+  user-select: none;
+}
+.nav-link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+.nav-link.active {
+  color: #ffffff;
+  background: linear-gradient(90deg, var(--primary-600), var(--primary-700));
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
+}
+.nav-link i {
+  font-size: 1.1rem;
+  width: 20px;
+  text-align: center;
+}
+.nav-badge {
+  margin-left: auto;
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+.nav-link.active .nav-badge {
+  background: rgba(255, 255, 255, 0.25);
+}
+.sidebar-footer {
+  padding: 16px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+.user-info {
+  flex: 1;
+  overflow: hidden;
+}
+.user-name {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.user-role {
+  font-size: 0.75rem;
+  color: var(--slate-400);
+}
+/* Main Content Area */
+.main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-y: auto;
+}
+/* Header Navbar */
+.top-header {
+  height: var(--header-height);
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  backdrop-filter: blur(12px);
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.page-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 18px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  white-space: nowrap;
+}
+.btn-primary {
+  background-color: var(--primary-600);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+}
+.btn-primary:hover {
+  background-color: var(--primary-700);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+}
+.btn-secondary {
+  background-color: var(--bg-surface);
+  border-color: var(--border-color);
+  color: var(--text-main);
+}
+.btn-secondary:hover {
+  background-color: var(--slate-100);
+  border-color: var(--slate-300);
+}
+[data-theme="dark"] .btn-secondary:hover {
+  background-color: var(--slate-800);
+  border-color: var(--slate-600);
+}
+.btn-success {
+  background-color: var(--success-600);
+  color: #ffffff;
+}
+.btn-success:hover {
+  background-color: var(--success-700);
+}
+.btn-danger {
+  background-color: var(--danger-500);
+  color: #ffffff;
+}
+.btn-danger:hover {
+  background-color: var(--danger-600);
+}
+.btn-icon-only {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-main);
+}
+.btn-icon-only:hover {
+  background: var(--slate-100);
+  color: var(--primary-600);
+}
+[data-theme="dark"] .btn-icon-only:hover {
+  background: var(--slate-800);
+}
+/* Page Views Container */
+.content-body {
+  padding: 28px;
+  flex: 1;
+}
+.view-section {
+  display: none;
+  animation: fadeIn 0.3s ease-in-out;
+}
+.view-section.active {
+  display: block;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Dashboard Component Styles */
+.dashboard-welcome-banner {
+  background: linear-gradient(135deg, var(--slate-900) 0%, var(--primary-900) 50%, var(--primary-800) 100%);
+  border-radius: var(--radius-lg);
+  padding: 30px 36px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.3);
+}
+.dashboard-welcome-banner::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.25) 0%, rgba(255, 255, 255, 0) 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.banner-text h2 {
+  color: #ffffff;
+  font-size: 1.7rem;
+  margin-bottom: 8px;
+}
+.banner-text p {
+  color: var(--slate-300);
+  font-size: 0.95rem;
+  max-width: 580px;
+}
+.banner-actions {
+  display: flex;
+  gap: 12px;
+  z-index: 2;
+}
+/* Metrics Grid Cards */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+.metric-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-normal);
+}
+.metric-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-300);
+}
+.metric-icon-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+.metric-icon-indigo { background: var(--primary-50); color: var(--primary-600); }
+.metric-icon-teal { background: var(--secondary-50); color: var(--secondary-600); }
+.metric-icon-emerald { background: var(--success-50); color: var(--success-600); }
+.metric-icon-amber { background: var(--warning-50); color: var(--warning-600); }
+.metric-details { flex: 1; }
+.metric-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-main);
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+.metric-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.metric-progress-bar {
+  height: 6px;
+  background: var(--slate-100);
+  border-radius: 3px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+[data-theme="dark"] .metric-progress-bar { background: var(--slate-800); }
+.metric-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-500), var(--secondary-500));
+  border-radius: 3px;
+  transition: width 0.8s ease-out;
+}
+/* Cards & Containers */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+.card-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-surface);
+}
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.card-body { padding: 24px; }
+/* Tables */
+.table-responsive { width: 100%; overflow-x: auto; }
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+.table th {
+  background: var(--slate-50);
+  padding: 12px 16px;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border-color);
+}
+[data-theme="dark"] .table th { background: var(--slate-900); }
+.table td {
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+.table tbody tr { transition: var(--transition-fast); }
+.table tbody tr:hover { background-color: rgba(99, 102, 241, 0.03); }
+/* Status Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.badge-success { background-color: var(--success-50); color: var(--success-700); border: 1px solid var(--success-100); }
+.badge-warning { background-color: var(--warning-50); color: var(--warning-600); border: 1px solid var(--warning-100); }
+.badge-primary { background-color: var(--primary-50); color: var(--primary-700); border: 1px solid var(--primary-100); }
+.badge-dot { width: 6px; height: 6px; border-radius: 50%; background-color: currentColor; }
+/* Question Creator Form Components */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+.form-control, .form-select {
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  outline: none;
+  transition: var(--transition-fast);
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+textarea.form-control { min-height: 80px; resize: vertical; }
+/* Question Builder Cards */
+.question-item-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  margin-bottom: 16px;
+  transition: var(--transition-fast);
+  position: relative;
+}
+.question-item-card:hover {
+  border-color: var(--slate-300);
+  box-shadow: var(--shadow-sm);
+}
+.question-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.question-no-badge {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--primary-600);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.question-fields-row {
+  display: grid;
+  grid-template-columns: 3fr 1fr 1.2fr 1.2fr auto;
+  gap: 14px;
+  align-items: start;
+}
+@media (max-width: 992px) {
+  .question-fields-row { grid-template-columns: 1fr; }
+}
+.sticky-summary-bar {
+  position: sticky;
+  bottom: 20px;
+  background: var(--slate-900);
+  color: white;
+  padding: 16px 24px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  z-index: 80;
+  backdrop-filter: blur(10px);
+}
+.summary-stats { display: flex; gap: 24px; }
+.stat-pill { display: flex; flex-direction: column; }
+.stat-pill-label {
+  font-size: 0.75rem;
+  color: var(--slate-400);
+  text-transform: uppercase;
+}
+.stat-pill-value { font-size: 1.1rem; font-weight: 700; color: white; }
+/* CO Management Cards Grid */
+.co-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+.co-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  transition: var(--transition-fast);
+}
+.co-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-400);
+  box-shadow: var(--shadow-md);
+}
+.co-card-code {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--primary-600);
+  margin-bottom: 6px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.co-card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+.co-card-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+/* Charts Containers */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+@media (max-width: 992px) {
+  .charts-grid { grid-template-columns: 1fr; }
+}
+.chart-box {
+  width: 100%;
+  height: 280px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  padding: 20px 10px 30px;
+  border-bottom: 2px solid var(--border-color);
+}
+.bar-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+  gap: 8px;
+  flex: 1;
+  max-width: 60px;
+}
+.bar-fill {
+  width: 100%;
+  background: linear-gradient(180deg, var(--primary-500), var(--primary-700));
+  border-radius: 6px 6px 0 0;
+  transition: height 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+}
+.bar-fill:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--slate-900);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.bar-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+/* Paper Preview Document (Academic Layout) */
+.paper-preview-container {
+  background: #ffffff;
+  color: #1e293b;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 48px;
+  box-shadow: var(--shadow-xl);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--slate-200);
+  font-family: 'Times New Roman', Times, serif;
+}
+.academic-header {
+  text-align: center;
+  border-bottom: 2px solid #0f172a;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+.academic-header h2 {
+  font-family: serif;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  color: #0f172a;
+  letter-spacing: 0.05em;
+}
+.academic-header h3 {
+  font-family: serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #334155;
+}
+.paper-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+  padding: 10px 14px;
+  border: 1px dashed #cbd5e1;
+  background: #f8fafc;
+}
+.section-title-banner {
+  font-family: serif;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 1rem;
+  text-align: center;
+  margin: 24px 0 12px;
+  border-bottom: 1px solid #0f172a;
+  padding-bottom: 4px;
+}
+.preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  font-family: serif;
+  font-size: 0.95rem;
+}
+.preview-table th, .preview-table td {
+  border: 1px solid #334155;
+  padding: 8px 12px;
+}
+.preview-table th {
+  background: #f1f5f9;
+  text-align: center;
+  font-weight: bold;
+}
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-backdrop.active {
+  display: flex;
+  animation: fadeIn 0.2s ease-out;
+}
+.modal-content {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-xl);
+}
+.modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.modal-body { padding: 24px; }
+.modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+/* Toast Notifications */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.toast {
+  background: var(--slate-900);
+  color: white;
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-lg);
+  font-size: 0.9rem;
+  animation: slideInRight 0.3s ease-out;
+}
+.toast-success { border-left: 4px solid var(--success-500); }
+.toast-error { border-left: 4px solid var(--danger-500); }
+.toast-info { border-left: 4px solid var(--primary-500); }
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: -100%;
+    transition: left var(--transition-normal);
+  }
+  
+  .sidebar.mobile-open { left: 0; }
+  .content-body { padding: 16px; }
+  .dashboard-welcome-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+/* Print Media Query */
+@media print {
+  body * { visibility: hidden; }
+  .paper-preview-container, .paper-preview-container * { visibility: visible; }
+  .paper-preview-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    box-shadow: none;
+    border: none;
+  }
+  .no-print { display: none !important; }
+}   
+</style>
+<script>
+ javascript
+
+
+/* ==========================================================================
+   Question Paper & CO Mapping System - Main JavaScript Application File
+   ========================================================================== */
+// Global Application State Store
+let state = {
+  currentUser: {
+    name: "Dr. Sarah Jenkins",
+    role: "Assoc. Professor - CSE",
+    email: "sarah.jenkins@university.edu",
+    avatar: "SJ"
+  },
+  activeView: "view-dashboard",
+  cos: [],
+  papers: [],
+  activePaperId: null,
+  theme: "light"
+};
+// Initial Default Sample Academic Dataset
+const DEFAULT_COS = [
+  {
+    id: "co-1",
+    code: "CO1",
+    title: "Understand fundamental computer network protocols, OSI reference model, and TCP/IP architecture.",
+    bloom: "Understand",
+    target: 75
+  },
+  {
+    id: "co-2",
+    code: "CO2",
+    title: "Analyze data link layer framing techniques, error control, and medium access control mechanisms.",
+    bloom: "Analyze",
+    target: 80
+  },
+  {
+    id: "co-3",
+    code: "CO3",
+    title: "Apply routing algorithms, IP addressing, and subnetting strategies to network topology design.",
+    bloom: "Apply",
+    target: 70
+  },
+  {
+    id: "co-4",
+    code: "CO4",
+    title: "Evaluate transport layer congestion control, flow control, and TCP/UDP socket primitives.",
+    bloom: "Evaluate",
+    target: 75
+  },
+  {
+    id: "co-5",
+    code: "CO5",
+    title: "Analyze application layer protocols including HTTP, DNS, SMTP, and DHCP services.",
+    bloom: "Analyze",
+    target: 80
+  }
+];
+const DEFAULT_PAPERS = [
+  {
+    id: "paper-1",
+    subjectName: "Computer Networks",
+    subjectCode: "CS8591",
+    semester: "Sem 5",
+    examType: "Internal Assessment I",
+    academicYear: "2025-2026",
+    maxMarks: 100,
+    createdDate: "2026-08-01",
+    questions: [
+      { id: "q1", section: "Part A", qNo: "1", text: "State the primary functions of OSI physical layer and data link layer.", marks: 2, bloom: "Remember", co: "CO1" },
+      { id: "q2", section: "Part A", qNo: "2", text: "Differentiate between connection-oriented and connectionless services.", marks: 2, bloom: "Understand", co: "CO1" },
+      { id: "q3", section: "Part A", qNo: "3", text: "What is framing? List two framing methods used in Data Link layer.", marks: 2, bloom: "Understand", co: "CO2" },
+      { id: "q4", section: "Part A", qNo: "4", text: "Define CRC and explain how single bit errors are detected.", marks: 2, bloom: "Apply", co: "CO2" },
+      { id: "q5", section: "Part A", qNo: "5", text: "Identify the netid and hostid for IP address 192.168.10.45/24.", marks: 2, bloom: "Apply", co: "CO3" },
+      { id: "q6", section: "Part A", qNo: "6", text: "What is subnetting and why is it required in IPv4 networks?", marks: 2, bloom: "Understand", co: "CO3" },
+      { id: "q7", section: "Part A", qNo: "7", text: "Compare TCP and UDP header overhead and protocol characteristics.", marks: 2, bloom: "Analyze", co: "CO4" },
+      { id: "q8", section: "Part A", qNo: "8", text: "Explain the role of TCP 3-way handshake in connection setup.", marks: 2, bloom: "Understand", co: "CO4" },
+      { id: "q9", section: "Part A", qNo: "9", text: "How does DNS resolve domain names into IPv4 addresses?", marks: 2, bloom: "Understand", co: "CO5" },
+      { id: "q10", section: "Part A", qNo: "10", text: "List the HTTP request methods and their respective use cases.", marks: 2, bloom: "Remember", co: "CO5" },
+      
+      { id: "q11", section: "Part B", qNo: "11a", text: "Explain OSI 7-layer reference model with neat architecture diagram and layer responsibilities.", marks: 13, bloom: "Understand", co: "CO1" },
+      { id: "q12", section: "Part B", qNo: "11b", text: "Explain HDLC protocol frame format and Go-Back-N ARQ flow control protocol with timing diagrams.", marks: 13, bloom: "Analyze", co: "CO2" },
+      { id: "q13", section: "Part B", qNo: "12a", text: "Apply Dijkstra's Shortest Path Routing Algorithm on the given 6-node weighted network topology graph.", marks: 13, bloom: "Apply", co: "CO3" },
+      { id: "q14", section: "Part B", qNo: "12b", text: "Analyze TCP Congestion Control mechanism involving Slow Start, Congestion Avoidance, and Fast Recovery.", marks: 13, bloom: "Evaluate", co: "CO4" },
+      { id: "q15", section: "Part B", qNo: "13a", text: "Describe HTTP/1.1 vs HTTP/2 protocol architecture and DNS hierarchical server structure in detail.", marks: 13, bloom: "Analyze", co: "CO5" },
+      { id: "q16", section: "Part C", qNo: "14", text: "Design an IP addressing scheme using CIDR VLSM for a university campus with 4 subnets (CS: 100 hosts, ECE: 50 hosts, Mech: 25 hosts, Admin: 10 hosts).", marks: 15, bloom: "Create", co: "CO3" }
+    ]
+  },
+  {
+    id: "paper-2",
+    subjectName: "Digital Electronics",
+    subjectCode: "EE8351",
+    semester: "Sem 3",
+    examType: "Mid-Semester Exam",
+    academicYear: "2025-2026",
+    maxMarks: 50,
+    createdDate: "2026-08-04",
+    questions: [
+      { id: "q20", section: "Part A", qNo: "1", text: "Minimize the Boolean function F(A,B,C) using K-Map.", marks: 2, bloom: "Apply", co: "CO1" },
+      { id: "q21", section: "Part A", qNo: "2", text: "Design a 2-bit digital comparator using logic gates.", marks: 5, bloom: "Create", co: "CO2" },
+      { id: "q22", section: "Part B", qNo: "3", text: "Explain JK Flip-Flop excitation table and race-around condition.", marks: 13, bloom: "Understand", co: "" }
+    ]
+  }
+];
+// Initialize Application
+document.addEventListener("DOMContentLoaded", () => {
+  loadStateFromLocalStorage();
+  initUI();
+});
+function loadStateFromLocalStorage() {
+  const savedState = localStorage.getItem("edumapper_state");
+  if (savedState) {
+    try {
+      const parsed = JSON.parse(savedState);
+      state.cos = parsed.cos && parsed.cos.length ? parsed.cos : DEFAULT_COS;
+      state.papers = parsed.papers && parsed.papers.length ? parsed.papers : DEFAULT_PAPERS;
+      state.activePaperId = parsed.activePaperId || state.papers[0].id;
+      state.theme = parsed.theme || "light";
+    } catch (e) {
+      state.cos = DEFAULT_COS;
+      state.papers = DEFAULT_PAPERS;
+      state.activePaperId = DEFAULT_PAPERS[0].id;
+    }
+  } else {
+    state.cos = DEFAULT_COS;
+    state.papers = DEFAULT_PAPERS;
+    state.activePaperId = DEFAULT_PAPERS[0].id;
+  }
+}
+function saveStateToLocalStorage() {
+  localStorage.setItem("edumapper_state", JSON.stringify({
+    cos: state.cos,
+    papers: state.papers,
+    activePaperId: state.activePaperId,
+    theme: state.theme
+  }));
+}
+function initUI() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  const themeBtn = document.getElementById("theme-toggle-btn");
+  if (themeBtn) {
+    themeBtn.innerHTML = state.theme === "dark" ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+  }
+  populatePaperSelectors();
+  renderDashboard();
+  renderCOCards();
+  renderQuestionsBuilder();
+  renderMappingTable();
+  renderMappingSummary();
+  renderPaperPreview();
+  updateSidebarCount();
+}
+function toggleTheme() {
+  state.theme = state.theme === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  const themeBtn = document.getElementById("theme-toggle-btn");
+  if (themeBtn) {
+    themeBtn.innerHTML = state.theme === "dark" ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+  }
+  saveStateToLocalStorage();
+  showToast(`Switched to ${state.theme} theme`, "info");
+}
+function updateSidebarCount() {
+  const coCountEl = document.getElementById("sidebar-co-count");
+  if (coCountEl) coCountEl.textContent = state.cos.length;
+}
+function populatePaperSelectors() {
+  const selector = document.getElementById("mapping-paper-selector");
+  if (!selector) return;
+  selector.innerHTML = state.papers.map(p => 
+    `<option value="${p.id}" ${p.id === state.activePaperId ? 'selected' : ''}>${p.subjectCode} - ${p.subjectName} (${p.examType})</option>`
+  ).join('');
+}
+// Navigation Handler
+function navigateToView(viewId) {
+  state.activeView = viewId;
+  
+  document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+  const targetSection = document.getElementById(viewId);
+  if (targetSection) targetSection.classList.add("active");
+  document.querySelectorAll(".nav-link").forEach(link => {
+    link.classList.toggle("active", link.getAttribute("data-view") === viewId);
+  });
+  const titles = {
+    "view-dashboard": "Academic Dashboard",
+    "view-create-paper": "Create Question Paper",
+    "view-co-management": "Course Outcome (CO) Management",
+    "view-co-mapping": "CO Mapping Matrix",
+    "view-mapping-summary": "Mapping Summary & Analytics",
+    "view-paper-preview": "Question Paper Preview"
+  };
+  document.getElementById("current-view-title").textContent = titles[viewId] || "Dashboard";
+  document.getElementById("breadcrumb-active").textContent = titles[viewId] || "Dashboard";
+  if (viewId === "view-dashboard") renderDashboard();
+  if (viewId === "view-co-management") renderCOCards();
+  if (viewId === "view-create-paper") renderQuestionsBuilder();
+  if (viewId === "view-co-mapping") renderMappingTable();
+  if (viewId === "view-mapping-summary") renderMappingSummary();
+  if (viewId === "view-paper-preview") renderPaperPreview();
+}
+function toggleSidebar() {
+  const sidebar = document.getElementById("sidebar");
+  sidebar.classList.toggle("mobile-open");
+}
+/* 1. DASHBOARD VIEW RENDERER */
+function renderDashboard() {
+  const totalPapers = state.papers.length;
+  let totalQuestions = 0;
+  let mappedQuestions = 0;
+  state.papers.forEach(p => {
+    if (p.questions) {
+      totalQuestions += p.questions.length;
+      mappedQuestions += p.questions.filter(q => q.co && q.co.trim() !== "").length;
+    }
+  });
+  const mappingPercent = totalQuestions > 0 ? Math.round((mappedQuestions / totalQuestions) * 100) : 0;
+  document.getElementById("stat-total-papers").textContent = totalPapers;
+  document.getElementById("stat-total-questions").textContent = totalQuestions;
+  document.getElementById("stat-total-cos").textContent = state.cos.length;
+  document.getElementById("stat-mapping-percent").textContent = `${mappingPercent}%`;
+  document.getElementById("stat-mapping-bar").style.width = `${mappingPercent}%`;
+  const tbody = document.getElementById("dashboard-papers-tbody");
+  if (!tbody) return;
+  if (state.papers.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:30px; color:var(--text-muted);">No question papers created yet. Click 'Create Paper' to start.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = state.papers.map(p => {
+    const qCount = p.questions ? p.questions.length : 0;
+    const mapped = p.questions ? p.questions.filter(q => q.co && q.co.trim() !== "").length : 0;
+    const pPercent = qCount > 0 ? Math.round((mapped / qCount) * 100) : 0;
+    const isComplete = pPercent === 100;
+    return `
+      <tr>
+        <td>
+          <div style="font-weight: 700; color: var(--text-main);">${p.subjectCode}</div>
+          <div style="font-size: 0.82rem; color: var(--text-muted);">${p.subjectName}</div>
+        </td>
+        <td><span class="badge badge-primary">${p.examType}</span></td>
+        <td>${p.semester || 'Sem 5'}</td>
+        <td><strong>${qCount}</strong> Qs</td>
+        <td><strong>${p.maxMarks || 100}</strong> Marks</td>
+        <td>
+          <span class="badge ${isComplete ? 'badge-success' : 'badge-warning'}">
+            <span class="badge-dot"></span> ${pPercent}% Mapped (${mapped}/${qCount})
+          </span>
+        </td>
+        <td>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-secondary btn-sm" onclick="editPaper('${p.id}')" title="Edit Paper"><i class="fa-solid fa-pen"></i></button>
+            <button class="btn btn-primary btn-sm" onclick="mapPaperCOs('${p.id}')" title="Map COs"><i class="fa-solid fa-network-wired"></i></button>
+            <button class="btn btn-secondary btn-sm" onclick="previewPaper('${p.id}')" title="Preview Print"><i class="fa-solid fa-eye"></i></button>
+            <button class="btn btn-danger btn-sm" onclick="deletePaper('${p.id}')" title="Delete Paper"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+function editPaper(paperId) {
+  state.activePaperId = paperId;
+  saveStateToLocalStorage();
+  navigateToView('view-create-paper');
+}
+function mapPaperCOs(paperId) {
+  state.activePaperId = paperId;
+  saveStateToLocalStorage();
+  populatePaperSelectors();
+  navigateToView('view-co-mapping');
+}
+function previewPaper(paperId) {
+  state.activePaperId = paperId;
+  saveStateToLocalStorage();
+  navigateToView('view-paper-preview');
+}
+function deletePaper(paperId) {
+  if (confirm("Are you sure you want to delete this question paper?")) {
+    state.papers = state.papers.filter(p => p.id !== paperId);
+    if (state.activePaperId === paperId) {
+      state.activePaperId = state.papers.length > 0 ? state.papers[0].id : null;
+    }
+    saveStateToLocalStorage();
+    renderDashboard();
+    populatePaperSelectors();
+    showToast("Question paper deleted.", "info");
+  }
+}
+/* 2. CREATE & EDIT QUESTION PAPER BUILDER */
+function createNewBlankPaper() {
+  const newPaperId = 'paper_' + Date.now();
+  const newPaper = {
+    id: newPaperId,
+    subjectName: "Data Structures & Algorithms",
+    subjectCode: "CS8351",
+    semester: "Sem 3",
+    examType: "Internal Assessment I",
+    academicYear: "2025-2026",
+    maxMarks: 100,
+    createdDate: new Date().toISOString().split('T')[0],
+    questions: [
+      { id: 'q_' + Date.now() + '_1', section: 'Part A', qNo: '1', text: 'Define ADT (Abstract Data Type) with a suitable example.', marks: 2, bloom: 'Remember', co: 'CO1' },
+      { id: 'q_' + Date.now() + '_2', section: 'Part A', qNo: '2', text: 'Differentiate between linear and non-linear data structures.', marks: 2, bloom: 'Understand', co: 'CO1' },
+      { id: 'q_' + Date.now() + '_3', section: 'Part B', qNo: '3a', text: 'Explain Singly Linked List insertion and deletion algorithms with node diagrams.', marks: 13, bloom: 'Apply', co: 'CO2' }
+    ]
+  };
+  state.papers.unshift(newPaper);
+  state.activePaperId = newPaperId;
+  saveStateToLocalStorage();
+  populatePaperSelectors();
+  renderDashboard();
+  renderQuestionsBuilder();
+  navigateToView('view-create-paper');
+  showToast("Created new Question Paper workspace!", "success");
+}
+function getActivePaper() {
+  let paper = state.papers.find(p => p.id === state.activePaperId);
+  if (!paper && state.papers.length > 0) {
+    paper = state.papers[0];
+    state.activePaperId = paper.id;
+  }
+  return paper;
+}
+function renderQuestionsBuilder() {
+  const paper = getActivePaper();
+  if (!paper) return;
+  document.getElementById("paper-subject-name").value = paper.subjectName || "";
+  document.getElementById("paper-subject-code").value = paper.subjectCode || "";
+  document.getElementById("paper-semester").value = paper.semester || "Sem 5";
+  document.getElementById("paper-exam-type").value = paper.examType || "Internal Assessment I";
+  document.getElementById("paper-academic-year").value = paper.academicYear || "2025-2026";
+  document.getElementById("paper-max-marks").value = paper.maxMarks || 100;
+  const container = document.getElementById("questions-builder-list");
+  if (!container) return;
+  if (!paper.questions || paper.questions.length === 0) {
+    container.innerHTML = `<div style="text-align:center; padding:30px; color:var(--text-muted);">No questions added yet. Click 'Add Part A Question' or 'Add Part B Question' above.</div>`;
+    updateBuilderStats();
+    return;
+  }
+  container.innerHTML = paper.questions.map((q, idx) => {
+    const coOptions = state.cos.map(co => 
+      `<option value="${co.code}" ${q.co === co.code ? 'selected' : ''}>${co.code} (${co.bloom})</option>`
+    ).join('');
+    return `
+      <div class="question-item-card" data-index="${idx}">
+        <div class="question-header-row">
+          <div class="question-no-badge">
+            <span class="badge badge-primary">${q.section || 'Part A'}</span>
+            <span>Question ${q.qNo || (idx + 1)}</span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-secondary btn-sm" onclick="moveQuestion(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Move Up"><i class="fa-solid fa-arrow-up"></i></button>
+            <button class="btn btn-secondary btn-sm" onclick="moveQuestion(${idx}, 1)" ${idx === paper.questions.length - 1 ? 'disabled' : ''} title="Move Down"><i class="fa-solid fa-arrow-down"></i></button>
+            <button class="btn btn-danger btn-sm" onclick="removeQuestionItem(${idx})" title="Remove"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+        <div class="question-fields-row">
+          <div class="form-group">
+            <label class="form-label">Question Text</label>
+            <textarea class="form-control" onchange="updateQuestionField(${idx}, 'text', this.value)" placeholder="Enter question wording...">${q.text || ''}</textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Marks</label>
+            <input type="number" class="form-control" value="${q.marks || 2}" min="1" max="20" onchange="updateQuestionField(${idx}, 'marks', parseInt(this.value)||0)">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Bloom's Level</label>
+            <select class="form-select" onchange="updateQuestionField(${idx}, 'bloom', this.value)">
+              <option value="Remember" ${q.bloom === 'Remember' ? 'selected' : ''}>Remember (K1)</option>
+              <option value="Understand" ${q.bloom === 'Understand' ? 'selected' : ''}>Understand (K2)</option>
+              <option value="Apply" ${q.bloom === 'Apply' ? 'selected' : ''}>Apply (K3)</option>
+              <option value="Analyze" ${q.bloom === 'Analyze' ? 'selected' : ''}>Analyze (K4)</option>
+              <option value="Evaluate" ${q.bloom === 'Evaluate' ? 'selected' : ''}>Evaluate (K5)</option>
+              <option value="Create" ${q.bloom === 'Create' ? 'selected' : ''}>Create (K6)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Target CO Mapping</label>
+            <select class="form-select" onchange="updateQuestionField(${idx}, 'co', this.value)">
+              <option value="" ${!q.co ? 'selected' : ''}>-- Select CO --</option>
+              ${coOptions}
+            </select>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  updateBuilderStats();
+}
+function addQuestionItem(sectionType) {
+  const paper = getActivePaper();
+  if (!paper) return;
+  if (!paper.questions) paper.questions = [];
+  const defaultMarks = sectionType === 'Part A' ? 2 : 13;
+  const newQNo = `${paper.questions.length + 1}`;
+  paper.questions.push({
+    id: 'q_' + Date.now(),
+    section: sectionType,
+    qNo: newQNo,
+    text: '',
+    marks: defaultMarks,
+    bloom: 'Understand',
+    co: ''
+  });
+  renderQuestionsBuilder();
+  saveStateToLocalStorage();
+}
+function removeQuestionItem(idx) {
+  const paper = getActivePaper();
+  if (!paper || !paper.questions) return;
+  paper.questions.splice(idx, 1);
+  renderQuestionsBuilder();
+  saveStateToLocalStorage();
+}
+function moveQuestion(idx, direction) {
+  const paper = getActivePaper();
+  if (!paper || !paper.questions) return;
+  const targetIdx = idx + direction;
+  if (targetIdx < 0 || targetIdx >= paper.questions.length) return;
+  
+  const temp = paper.questions[idx];
+  paper.questions[idx] = paper.questions[targetIdx];
+  paper.questions[targetIdx] = temp;
+  
+  renderQuestionsBuilder();
+  saveStateToLocalStorage();
+}
+function updateQuestionField(idx, field, value) {
+  const paper = getActivePaper();
+  if (!paper || !paper.questions || !paper.questions[idx]) return;
+  paper.questions[idx][field] = value;
+  updateBuilderStats();
+  saveStateToLocalStorage();
+}
+function updateBuilderStats() {
+  const paper = getActivePaper();
+  if (!paper) return;
+  const questions = paper.questions || [];
+  const qCount = questions.length;
+  const totalMarks = questions.reduce((sum, q) => sum + (parseInt(q.marks) || 0), 0);
+  const mappedCount = questions.filter(q => q.co && q.co.trim() !== "").length;
+  const targetMarks = parseInt(document.getElementById("paper-max-marks")?.value) || 100;
+  document.getElementById("builder-total-q-count").textContent = qCount;
+  document.getElementById("builder-total-marks").textContent = `${totalMarks} / ${targetMarks}`;
+  document.getElementById("builder-mapped-status").textContent = `${mappedCount} / ${qCount} Mapped`;
+}
+function saveCurrentPaperDraft() {
+  const paper = getActivePaper();
+  if (!paper) return;
+  paper.subjectName = document.getElementById("paper-subject-name").value;
+  paper.subjectCode = document.getElementById("paper-subject-code").value;
+  paper.semester = document.getElementById("paper-semester").value;
+  paper.examType = document.getElementById("paper-exam-type").value;
+  paper.academicYear = document.getElementById("paper-academic-year").value;
+  paper.maxMarks = parseInt(document.getElementById("paper-max-marks").value) || 100;
+  saveStateToLocalStorage();
+  showToast("Question Paper draft saved successfully!", "success");
+}
+function saveAndProceedToMapping() {
+  saveCurrentPaperDraft();
+  navigateToView('view-co-mapping');
+}
+/* 3. CO MANAGEMENT LOGIC */
+function renderCOCards() {
+  const container = document.getElementById("co-cards-container");
+  if (!container) return;
+  if (state.cos.length === 0) {
+    container.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding:40px; color:var(--text-muted);">No Course Outcomes added yet. Click 'Add New CO' or 'Load CS Template COs'.</div>`;
+    return;
+  }
+  const activePaper = getActivePaper();
+  container.innerHTML = state.cos.map(co => {
+    let mappedCount = 0;
+    if (activePaper && activePaper.questions) {
+      mappedCount = activePaper.questions.filter(q => q.co === co.code).length;
+    }
+    return `
+      <div class="co-card">
+        <div>
+          <div class="co-card-code">${co.code}</div>
+          <div class="co-card-title">${co.title}</div>
+          <div>
+            <span class="badge badge-primary"><i class="fa-solid fa-brain"></i> Bloom: ${co.bloom || 'Understand'}</span>
+          </div>
+        </div>
+        <div class="co-card-footer">
+          <span><i class="fa-solid fa-link"></i> ${mappedCount} Questions Mapped</span>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-secondary btn-sm" onclick="openEditCOModal('${co.id}')" title="Edit CO"><i class="fa-solid fa-pen"></i></button>
+            <button class="btn btn-danger btn-sm" onclick="deleteCO('${co.id}')" title="Delete CO"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+function openAddCOModal() {
+  document.getElementById("modal-co-title").textContent = "Add Course Outcome (CO)";
+  document.getElementById("co-id-hidden").value = "";
+  document.getElementById("co-code-input").value = `CO${state.cos.length + 1}`;
+  document.getElementById("co-desc-input").value = "";
+  document.getElementById("co-bloom-input").value = "Understand";
+  
+  document.getElementById("modal-co").classList.add("active");
+}
+function openEditCOModal(id) {
+  const co = state.cos.find(c => c.id === id);
+  if (!co) return;
+  document.getElementById("modal-co-title").textContent = "Edit Course Outcome (CO)";
+  document.getElementById("co-id-hidden").value = co.id;
+  document.getElementById("co-code-input").value = co.code;
+  document.getElementById("co-desc-input").value = co.title;
+  document.getElementById("co-bloom-input").value = co.bloom || "Understand";
+  document.getElementById("modal-co").classList.add("active");
+}
+function handleSaveCO(e) {
+  e.preventDefault();
+  const idHidden = document.getElementById("co-id-hidden").value;
+  const code = document.getElementById("co-code-input").value.trim();
+  const desc = document.getElementById("co-desc-input").value.trim();
+  const bloom = document.getElementById("co-bloom-input").value;
+  if (!code || !desc) return;
+  if (idHidden) {
+    const co = state.cos.find(c => c.id === idHidden);
+    if (co) {
+      co.code = code;
+      co.title = desc;
+      co.bloom = bloom;
+    }
+  } else {
+    state.cos.push({
+      id: 'co_' + Date.now(),
+      code: code,
+      title: desc,
+      bloom: bloom,
+      target: 75
+    });
+  }
+  saveStateToLocalStorage();
+  closeModal('modal-co');
+  renderCOCards();
+  updateSidebarCount();
+  showToast("Course Outcome saved!", "success");
+}
+function deleteCO(id) {
+  if (confirm("Are you sure you want to delete this Course Outcome?")) {
+    state.cos = state.cos.filter(c => c.id !== id);
+    saveStateToLocalStorage();
+    renderCOCards();
+    updateSidebarCount();
+    showToast("Course Outcome deleted.", "info");
+  }
+}
+function loadDefaultCOTemplate() {
+  state.cos = DEFAULT_COS;
+  saveStateToLocalStorage();
+  renderCOCards();
+  updateSidebarCount();
+  showToast("Loaded standard Computer Science CO Template!", "success");
+}
+/* 4. CO MAPPING MATRIX & AUTO-SUGGEST ENGINE */
+function switchMappingPaper(paperId) {
+  state.activePaperId = paperId;
+  saveStateToLocalStorage();
+  renderMappingTable();
+}
+function renderMappingTable() {
+  const paper = getActivePaper();
+  const tbody = document.getElementById("co-mapping-tbody");
+  if (!tbody) return;
+  if (!paper || !paper.questions || paper.questions.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:30px; color:var(--text-muted);">No questions available in selected paper.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = paper.questions.map((q, idx) => {
+    const isMapped = q.co && q.co.trim() !== "";
+    const coOptions = state.cos.map(co => 
+      `<option value="${co.code}" ${q.co === co.code ? 'selected' : ''}>${co.code} - ${co.bloom}</option>`
+    ).join('');
+    return `
+      <tr>
+        <td><strong>Q${q.qNo || (idx + 1)}</strong></td>
+        <td><span class="badge badge-primary">${q.section || 'Part A'}</span></td>
+        <td style="max-width: 400px;">${q.text || '<em>No question text entered</em>'}</td>
+        <td><strong>${q.marks}</strong> M</td>
+        <td><span class="badge badge-secondary">${q.bloom || 'Understand'}</span></td>
+        <td>
+          <select class="form-select form-select-sm" onchange="updateQuestionCOInMapping(${idx}, this.value)">
+            <option value="" ${!isMapped ? 'selected' : ''}>-- Unmapped --</option>
+            ${coOptions}
+          </select>
+        </td>
+        <td>
+          <span class="badge ${isMapped ? 'badge-success' : 'badge-warning'}">
+            <span class="badge-dot"></span> ${isMapped ? `Mapped (${q.co})` : 'Unmapped'}
+          </span>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+function updateQuestionCOInMapping(idx, coCode) {
+  const paper = getActivePaper();
+  if (!paper || !paper.questions || !paper.questions[idx]) return;
+  paper.questions[idx].co = coCode;
+  saveStateToLocalStorage();
+  renderMappingTable();
+  showToast(`Question Q${paper.questions[idx].qNo} mapped to ${coCode || 'Unmapped'}`, "success");
+}
+function autoSuggestCOs() {
+  const paper = getActivePaper();
+  if (!paper || !paper.questions) return;
+  let count = 0;
+  paper.questions.forEach(q => {
+    if (!q.co || q.co.trim() === "") {
+      const text = q.text.toLowerCase();
+      if (text.includes("osi") || text.includes("protocol") || text.includes("tcp/ip") || text.includes("layer")) q.co = "CO1";
+      else if (text.includes("framing") || text.includes("hdlc") || text.includes("crc") || text.includes("error")) q.co = "CO2";
+      else if (text.includes("ip") || text.includes("routing") || text.includes("dijkstra") || text.includes("subnet")) q.co = "CO3";
+      else if (text.includes("congestion") || text.includes("handshake") || text.includes("udp")) q.co = "CO4";
+      else if (text.includes("dns") || text.includes("http") || text.includes("smtp")) q.co = "CO5";
+      else q.co = "CO1";
+      count++;
+    }
+  });
+  saveStateToLocalStorage();
+  renderMappingTable();
+  showToast(`Auto-suggested CO mappings for ${count} questions!`, "success");
+}
+/* 5. MAPPING SUMMARY & ANALYTICS */
+function renderMappingSummary() {
+  const paper = getActivePaper();
+  if (!paper || !paper.questions) return;
+  const totalPaperMarks = paper.questions.reduce((sum, q) => sum + (parseInt(q.marks) || 0), 0);
+  const coStats = {};
+  state.cos.forEach(co => {
+    coStats[co.code] = { code: co.code, title: co.title, count: 0, marks: 0 };
+  });
+  paper.questions.forEach(q => {
+    if (q.co && coStats[q.co]) {
+      coStats[q.co].count++;
+      coStats[q.co].marks += parseInt(q.marks) || 0;
+    }
+  });
+  // Render Dynamic Bar Chart
+  const chartContainer = document.getElementById("co-bar-chart-container");
+  if (chartContainer) {
+    const maxCoMarks = Math.max(...Object.values(coStats).map(c => c.marks), 10);
+    
+    chartContainer.innerHTML = Object.values(coStats).map(c => {
+      const heightPercent = Math.round((c.marks / maxCoMarks) * 100);
+      return `
+        <div class="bar-column">
+          <div class="bar-fill" style="height: ${heightPercent}%;" data-tooltip="${c.marks} Marks (${c.count} Qs)"></div>
+          <div class="bar-label">${c.code}</div>
+        </div>
+      `;
+    }).join('');
+  }
+  // Bloom's Breakdown
+  const bloomStats = {};
+  paper.questions.forEach(q => {
+    const bloom = q.bloom || "Understand";
+    bloomStats[bloom] = (bloomStats[bloom] || 0) + (parseInt(q.marks) || 0);
+  });
+  const taxonomyBody = document.getElementById("taxonomy-breakdown-body");
+  if (taxonomyBody) {
+    taxonomyBody.innerHTML = Object.entries(bloomStats).map(([level, marks]) => {
+      const percent = totalPaperMarks > 0 ? Math.round((marks / totalPaperMarks) * 100) : 0;
+      return `
+        <div style="margin-bottom: 14px;">
+          <div style="display:flex; justify-space-between; font-size:0.88rem; font-weight:600; margin-bottom:4px;">
+            <span>${level}</span>
+            <span>${marks} Marks (${percent}%)</span>
+          </div>
+          <div class="metric-progress-bar">
+            <div class="metric-progress-fill" style="width: ${percent}%;"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+  // Summary Table
+  const summaryTbody = document.getElementById("summary-table-tbody");
+  if (summaryTbody) {
+    summaryTbody.innerHTML = Object.values(coStats).map(c => {
+      const weightage = totalPaperMarks > 0 ? Math.round((c.marks / totalPaperMarks) * 100) : 0;
+      return `
+        <tr>
+          <td><strong style="color: var(--primary-600);">${c.code}</strong></td>
+          <td style="max-width: 380px; font-size: 0.85rem;">${c.title}</td>
+          <td><strong>${c.count}</strong> Qs</td>
+          <td><strong>${c.marks}</strong> Marks</td>
+          <td><span class="badge badge-primary">${weightage}%</span></td>
+          <td style="width: 180px;">
+            <div class="metric-progress-bar">
+              <div class="metric-progress-fill" style="width: ${weightage * 2.5}%;"></div>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+}
+function exportMappingToCSV() {
+  const paper = getActivePaper();
+  if (!paper || !paper.questions) return;
+  let csv = "Question No,Section,Question Text,Marks,Bloom Level,CO Code\n";
+  paper.questions.forEach(q => {
+    const textEscaped = `"${(q.text || '').replace(/"/g, '""')}"`;
+    csv += `${q.qNo},${q.section},${textEscaped},${q.marks},${q.bloom},${q.co}\n`;
+  });
+  const blob = new Blob([csv], { type: "text/csv" });
+  const url = window.URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.setAttribute("href", url);
+  a.setAttribute("download", `${paper.subjectCode}_CO_Mapping_Report.csv`);
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  showToast("Exported CO Mapping CSV!", "success");
+}
+/* 6. QUESTION PAPER PREVIEW RENDERER */
+function renderPaperPreview() {
+  const paper = getActivePaper();
+  const container = document.getElementById("paper-preview-content");
+  if (!container || !paper) return;
+  const showCOMargin = document.getElementById("toggle-co-margin") ? document.getElementById("toggle-co-margin").checked : true;
+  const partA = paper.questions ? paper.questions.filter(q => q.section === 'Part A') : [];
+  const partB = paper.questions ? paper.questions.filter(q => q.section === 'Part B') : [];
+  const partC = paper.questions ? paper.questions.filter(q => q.section === 'Part C') : [];
+  let html = `
+    <div class="academic-header">
+      <h2>National Institute of Engineering & Technology</h2>
+      <h3>Department of Computer Science & Engineering</h3>
+      <h3 style="margin-top: 6px; font-weight: normal;">${paper.examType || 'Internal Assessment I'} (${paper.academicYear || '2025-2026'})</h3>
+    </div>
+    <div class="paper-meta-grid">
+      <div><strong>Subject Code & Name:</strong> ${paper.subjectCode} - ${paper.subjectName}</div>
+      <div><strong>Semester:</strong> ${paper.semester || 'Sem 5'}</div>
+      <div><strong>Duration:</strong> 3 Hours</div>
+      <div><strong>Maximum Marks:</strong> ${paper.maxMarks || 100} Marks</div>
+    </div>
+    <p style="font-size: 0.9rem; font-style: italic; margin-bottom: 20px;">
+      <strong>General Instructions:</strong> Answer all questions. Make suitable assumptions wherever necessary.
+    </p>
+  `;
+  if (partA.length > 0) {
+    html += `
+      <div class="section-title-banner">PART A — (10 x 2 = 20 Marks)</div>
+      <table class="preview-table">
+        <thead>
+          <tr>
+            <th style="width: 50px;">Q.No</th>
+            <th>Question</th>
+            <th style="width: 60px;">Marks</th>
+            ${showCOMargin ? '<th style="width: 60px;">CO</th>' : ''}
+          </tr>
+        </thead>
+        <tbody>
+          ${partA.map(q => `
+            <tr>
+              <td style="text-align: center;"><strong>${q.qNo}</strong></td>
+              <td>${q.text}</td>
+              <td style="text-align: center;">${q.marks}</td>
+              ${showCOMargin ? `<td style="text-align: center; font-weight: bold; color: #4338ca;">${q.co || '-'}</td>` : ''}
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+  }
+  if (partB.length > 0) {
+    html += `
+      <div class="section-title-banner">PART B — (5 x 13 = 65 Marks)</div>
+      <table class="preview-table">
+        <thead>
+          <tr>
+            <th style="width: 50px;">Q.No</th>
+            <th>Question</th>
+            <th style="width: 60px;">Marks</th>
+            ${showCOMargin ? '<th style="width: 60px;">CO</th>' : ''}
+          </tr>
+        </thead>
+        <tbody>
+          ${partB.map(q => `
+            <tr>
+              <td style="text-align: center;"><strong>${q.qNo}</strong></td>
+              <td>${q.text}</td>
+              <td style="text-align: center;">${q.marks}</td>
+              ${showCOMargin ? `<td style="text-align: center; font-weight: bold; color: #4338ca;">${q.co || '-'}</td>` : ''}
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+  }
+  if (partC.length > 0) {
+    html += `
+      <div class="section-title-banner">PART C — (1 x 15 = 15 Marks)</div>
+      <table class="preview-table">
+        <thead>
+          <tr>
+            <th style="width: 50px;">Q.No</th>
+            <th>Question</th>
+            <th style="width: 60px;">Marks</th>
+            ${showCOMargin ? '<th style="width: 60px;">CO</th>' : ''}
+          </tr>
+        </thead>
+        <tbody>
+          ${partC.map(q => `
+            <tr>
+              <td style="text-align: center;"><strong>${q.qNo}</strong></td>
+              <td>${q.text}</td>
+              <td style="text-align: center;">${q.marks}</td>
+              ${showCOMargin ? `<td style="text-align: center; font-weight: bold; color: #4338ca;">${q.co || '-'}</td>` : ''}
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+  }
+  container.innerHTML = html;
+}
+/* 7. UTILITIES & MODAL CONTROLLERS */
+function selectDemoProfile(profile) {
+  document.querySelectorAll(".demo-chip").forEach(c => c.classList.remove("active"));
+  if (profile === 'sarah') {
+    state.currentUser = { name: "Dr. Sarah Jenkins", role: "Assoc. Professor - CSE", email: "sarah.jenkins@university.edu", avatar: "SJ" };
+  } else {
+    state.currentUser = { name: "Prof. Alan Vance", role: "HOD Computer Science", email: "alan.vance@university.edu", avatar: "AV" };
+  }
+  document.getElementById("login-email").value = state.currentUser.email;
+  if (window.event && window.event.target) {
+    const chip = window.event.target.closest('.demo-chip');
+    if (chip) chip.classList.add("active");
+  }
+}
+function handleLogin(e) {
+  e.preventDefault();
+  document.getElementById("login-overlay").style.display = "none";
+  
+  document.getElementById("user-display-name").textContent = state.currentUser.name;
+  document.getElementById("user-display-role").textContent = state.currentUser.role;
+  document.getElementById("banner-user-name").textContent = state.currentUser.name.split(' ')[1] || state.currentUser.name;
+  document.getElementById("user-avatar-initials").textContent = state.currentUser.avatar;
+  showToast(`Logged in as ${state.currentUser.name}`, "success");
+}
+function logout() {
+  document.getElementById("login-overlay").style.display = "flex";
+  showToast("Logged out.", "info");
+}
+function openUploadModal() {
+  document.getElementById("modal-upload").classList.add("active");
+}
+function closeModal(modalId) {
+  document.getElementById(modalId).classList.remove("active");
+}
+function handleImportPaperText() {
+  const text = document.getElementById("upload-raw-text").value.trim();
+  if (!text) return;
+  const lines = text.split('\n').filter(l => l.trim().length > 0);
+  const paper = getActivePaper();
+  if (!paper) return;
+  lines.forEach((line, i) => {
+    let marks = 2;
+    const markMatch = line.match(/\[(\d+)\s*Marks?\]/i) || line.match(/\((\d+)\s*Marks?\)/i);
+    if (markMatch) marks = parseInt(markMatch[1]);
+    const cleanText = line.replace(/^\d+[\.\)]\s*/, '').replace(/\[\d+\s*Marks?\]/i, '').trim();
+    paper.questions.push({
+      id: 'q_' + Date.now() + '_' + i,
+      section: marks > 5 ? 'Part B' : 'Part A',
+      qNo: `${paper.questions.length + 1}`,
+      text: cleanText,
+      marks: marks,
+      bloom: marks > 5 ? 'Analyze' : 'Understand',
+      co: ''
+    });
+  });
+  saveStateToLocalStorage();
+  closeModal('modal-upload');
+  renderQuestionsBuilder();
+  showToast(`Successfully extracted ${lines.length} questions!`, "success");
+}
+function showToast(message, type = "info") {
+  const container = document.getElementById("toast-container");
+  if (!container) return;
+  const toast = document.createElement("div");
+  toast.className = `toast toast-${type}`;
+  toast.innerHTML = `
+    <i class="fa-solid ${type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info'}"></i>
+    <span>${message}</span>
+  `;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(100%)';
+    setTimeout(() => toast.remove(), 300);
+  }, 3500);
+}   
+</script>
+<body>
+  <!-- Login Overlay -->
+  <div id="login-overlay" class="login-overlay">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="login-brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <h1 class="login-title">EduMapper Pro</h1>
+        <p class="login-subtitle">Question Paper & Course Outcome (CO) Mapping System</p>
+      </div>
+      <div class="demo-account-chips">
+        <button type="button" class="demo-chip active" onclick="selectDemoProfile('sarah')">
+          <i class="fa-solid fa-user-tie"></i> Dr. Sarah (Assoc. Prof)
+        </button>
+        <button type="button" class="demo-chip" onclick="selectDemoProfile('alan')">
+          <i class="fa-solid fa-user-gear"></i> Prof. Alan (HOD)
+        </button>
+      </div>
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label class="form-label">Faculty ID / Email</label>
+          <input type="text" id="login-email" class="form-control" value="sarah.jenkins@university.edu" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label class="form-label">Password</label>
+          <input type="password" id="login-password" class="form-control" value="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 1rem;">
+          <i class="fa-solid fa-right-to-bracket"></i> Login to Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Application Shell -->
+  <div id="app-container">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="sidebar-brand-logo"><i class="fa-solid fa-diagram-project"></i></div>
+          <span>EduMapper</span>
+        </div>
+      </div>
+      <ul class="sidebar-menu">
+        <li class="nav-item"><a class="nav-link active" data-view="view-dashboard" onclick="navigateToView('view-dashboard')"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a></li>
+        <li class="nav-item"><a class="nav-link" data-view="view-create-paper" onclick="navigateToView('view-create-paper')"><i class="fa-solid fa-file-circle-plus"></i><span>Create Question Paper</span></a></li>
+        <li class="nav-item"><a class="nav-link" data-view="view-co-management" onclick="navigateToView('view-co-management')"><i class="fa-solid fa-bullseye"></i><span>CO Management</span><span class="nav-badge" id="sidebar-co-count">5</span></a></li>
+        <li class="nav-item"><a class="nav-link" data-view="view-co-mapping" onclick="navigateToView('view-co-mapping')"><i class="fa-solid fa-network-wired"></i><span>CO Mapping Matrix</span></a></li>
+        <li class="nav-item"><a class="nav-link" data-view="view-mapping-summary" onclick="navigateToView('view-mapping-summary')"><i class="fa-solid fa-chart-column"></i><span>Mapping Summary</span></a></li>
+        <li class="nav-item"><a class="nav-link" data-view="view-paper-preview" onclick="navigateToView('view-paper-preview')"><i class="fa-solid fa-print"></i><span>Paper Preview</span></a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <div class="user-avatar" id="user-avatar-initials">SJ</div>
+        <div class="user-info">
+          <div class="user-name" id="user-display-name">Dr. Sarah Jenkins</div>
+          <div class="user-role" id="user-display-role">Assoc. Professor - CSE</div>
+        </div>
+        <button class="btn btn-icon-only" onclick="logout()" title="Logout" style="background: transparent; border: none; color: #94a3b8;"><i class="fa-solid fa-power-off"></i></button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="top-header no-print">
+        <div>
+          <h1 class="page-title" id="current-view-title">Academic Dashboard</h1>
+          <div class="breadcrumb"><span>Home</span> <i class="fa-solid fa-chevron-right" style="font-size: 0.6rem;"></i> <span id="breadcrumb-active">Dashboard</span></div>
+        </div>
+        <div class="header-right">
+          <button class="btn btn-secondary" onclick="openUploadModal()"><i class="fa-solid fa-cloud-arrow-up"></i> Upload Paper</button>
+          <button class="btn btn-icon-only" onclick="toggleTheme()" id="theme-toggle-btn" title="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <!-- Dashboard Section -->
+        <section id="view-dashboard" class="view-section active">
+          <div class="metrics-grid">
+            <div class="metric-card"><div class="metric-value" id="stat-total-papers">3</div><div class="metric-label">Total Question Papers</div></div>
+            <div class="metric-card"><div class="metric-value" id="stat-total-questions">42</div><div class="metric-label">Total Questions</div></div>
+            <div class="metric-card"><div class="metric-value" id="stat-total-cos">5</div><div class="metric-label">Active Course Outcomes</div></div>
+            <div class="metric-card"><div class="metric-value" id="stat-mapping-percent">93%</div><div class="metric-label">Mapping Completion</div></div>
+          </div>
+          <!-- Papers Table -->
+          <div class="card">
+            <div class="card-header"><div class="card-title"><i class="fa-solid fa-folder-open"></i> Recent Question Papers</div></div>
+            <div class="card-body" style="padding:0;"><table class="table"><tbody id="dashboard-papers-tbody"></tbody></table></div>
+          </div>
+        </section>
+        
+        <!-- Other view sections (Create Paper, CO Management, CO Mapping, Summary, Preview) -->
+      </main>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
